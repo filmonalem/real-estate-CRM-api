@@ -1,0 +1,70 @@
+export enum UserRole {
+  ADMIN = 'ADMIN',
+  AGENT = 'AGENT',
+  CUSTOMER = 'CUSTOMER',
+}
+
+export enum CustomerType {
+  BUYER = 'BUYER',
+  TENANT = 'TENANT',
+  OWNER = 'OWNER',
+  INVESTOR = 'INVESTOR',
+}
+
+export enum CustomerStatus {
+  LEAD = 'LEAD',
+  CONTACTED = 'CONTACTED',
+  QUALIFIED = 'QUALIFIED',
+  NEGOTIATING = 'NEGOTIATING',
+  CLOSED = 'CLOSED',
+  LOST = 'LOST',
+}
+
+export enum PropertyType {
+  APARTMENT = 'APARTMENT',
+  HOUSE = 'HOUSE',
+  VILLA = 'VILLA',
+  COMMERCIAL = 'COMMERCIAL',
+  LAND = 'LAND',
+  OFFICE = 'OFFICE',
+}
+
+export enum PropertyStatus {
+  AVAILABLE = 'AVAILABLE',
+  RESERVED = 'RESERVED',
+  SOLD = 'SOLD',
+  RENTED = 'RENTED',
+  INACTIVE = 'INACTIVE',
+}
+
+export enum ReservationStatus {
+  PENDING = 'PENDING',
+  CONFIRMED = 'CONFIRMED',
+  CANCELLED = 'CANCELLED',
+  EXPIRED = 'EXPIRED',
+}
+
+export enum TransactionType {
+  SALE = 'SALE',
+  RENT = 'RENT',
+  LEASE = 'LEASE',
+}
+
+export enum PaymentStatus {
+  PENDING = 'PENDING',
+  PARTIAL = 'PARTIAL',
+  PAID = 'PAID',
+}
+
+export enum ActivityAction {
+  LOGIN = 'LOGIN',
+  LOGOUT = 'LOGOUT',
+  CUSTOMER_CREATED = 'CUSTOMER_CREATED',
+  CUSTOMER_UPDATED = 'CUSTOMER_UPDATED',
+  PROPERTY_CREATED = 'PROPERTY_CREATED',
+  PROPERTY_UPDATED = 'PROPERTY_UPDATED',
+  RESERVATION_CREATED = 'RESERVATION_CREATED',
+  PROPERTY_SOLD = 'PROPERTY_SOLD',
+  PAYMENT_PROCESSED = 'PAYMENT_PROCESSED',
+  AGENT_ASSIGNED = 'AGENT_ASSIGNED',
+}

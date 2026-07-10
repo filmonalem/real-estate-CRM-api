@@ -1,0 +1,314 @@
+{
+  "info": {
+    "name": "Real Estate CRM API",
+    "description": "Complete Real Estate CRM & Property Management System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "accessToken", "value": "", "type": "string" },
+    { "key": "refreshToken", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Admin\",\n  \"lastName\": \"User\",\n  \"email\": \"admin@realestate.com\",\n  \"password\": \"StrongPass123!\",\n  \"role\": \"ADMIN\"\n}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json();", "if (r.data) { pm.collectionVariables.set('accessToken', r.data.accessToken); pm.collectionVariables.set('refreshToken', r.data.refreshToken); }"] } }]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@realestate.com\",\n  \"password\": \"StrongPass123!\"\n}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json();", "if (r.data) { pm.collectionVariables.set('accessToken', r.data.accessToken); pm.collectionVariables.set('refreshToken', r.data.refreshToken); }"] } }]
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET", "url": "{{baseUrl}}/auth/profile",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }]
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/auth/refresh",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}" }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/auth/logout",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List Users",
+          "request": { "method": "GET", "url": "{{baseUrl}}/users?page=1&limit=10", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "List Agents",
+          "request": { "method": "GET", "url": "{{baseUrl}}/users/agents", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Get User",
+          "request": { "method": "GET", "url": "{{baseUrl}}/users/:id", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PATCH", "url": "{{baseUrl}}/users/:id",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Updated\",\n  \"role\": \"AGENT\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/customers",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Johnson\",\n  \"email\": \"alice@example.com\",\n  \"phone\": \"+251911000001\",\n  \"customerType\": \"BUYER\",\n  \"status\": \"LEAD\",\n  \"preferredLocation\": \"Bole\",\n  \"preferredPropertyType\": \"APARTMENT\",\n  \"minBudget\": 2000000,\n  \"maxBudget\": 8000000\n}" }
+          }
+        },
+        {
+          "name": "List Customers",
+          "request": { "method": "GET", "url": "{{baseUrl}}/customers?page=1&limit=10&status=LEAD", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Get Customer",
+          "request": { "method": "GET", "url": "{{baseUrl}}/customers/:id", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PATCH", "url": "{{baseUrl}}/customers/:id",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"CONTACTED\"\n}" }
+          }
+        },
+        {
+          "name": "Add Note",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/customers/:id/notes",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"note\": \"Called client. Interested in 3BR apartment in Bole.\",\n  \"nextFollowUpDate\": \"2025-08-15\"\n}" }
+          }
+        },
+        {
+          "name": "Get Notes",
+          "request": { "method": "GET", "url": "{{baseUrl}}/customers/:id/notes", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Add Property Interest",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/customers/:id/interests",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"propertyId\": \"PROPERTY_UUID_HERE\",\n  \"note\": \"Very interested, wants to schedule viewing\"\n}" }
+          }
+        },
+        {
+          "name": "Get Interests",
+          "request": { "method": "GET", "url": "{{baseUrl}}/customers/:id/interests", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Assign Agent",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/customers/:id/assign-agent",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"agentId\": \"AGENT_UUID_HERE\"\n}" }
+          }
+        },
+        {
+          "name": "Get Activities",
+          "request": { "method": "GET", "url": "{{baseUrl}}/customers/:id/activities", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Delete Customer",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/customers/:id", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        }
+      ]
+    },
+    {
+      "name": "Properties",
+      "item": [
+        {
+          "name": "Create Property",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/properties",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Luxury 3BR Apartment in Bole\",\n  \"description\": \"A stunning fully furnished apartment with panoramic city views.\",\n  \"propertyType\": \"APARTMENT\",\n  \"price\": 6500000,\n  \"location\": \"Bole\",\n  \"address\": \"Bole Road, Woreda 03\",\n  \"city\": \"Addis Ababa\",\n  \"bedrooms\": 3,\n  \"bathrooms\": 2,\n  \"area\": 165,\n  \"status\": \"AVAILABLE\",\n  \"amenities\": [\"Parking\", \"Generator\", \"Security\", \"Elevator\"],\n  \"yearBuilt\": 2022,\n  \"parkingSpaces\": 1\n}" }
+          }
+        },
+        {
+          "name": "List Properties",
+          "request": { "method": "GET", "url": "{{baseUrl}}/properties?page=1&limit=10&sortBy=createdAt&sortOrder=DESC" }
+        },
+        {
+          "name": "Search Properties",
+          "request": { "method": "GET", "url": "{{baseUrl}}/properties/search?location=Bole&type=APARTMENT&minPrice=1000000&maxPrice=10000000&bedrooms=3&status=AVAILABLE" }
+        },
+        {
+          "name": "Get Property",
+          "request": { "method": "GET", "url": "{{baseUrl}}/properties/:id" }
+        },
+        {
+          "name": "Update Property",
+          "request": {
+            "method": "PATCH", "url": "{{baseUrl}}/properties/:id",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"price\": 7000000,\n  \"status\": \"AVAILABLE\"\n}" }
+          }
+        },
+        {
+          "name": "Upload Property Images",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/uploads/property-image/:propertyId",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "body": { "mode": "formdata", "formdata": [{ "key": "files", "type": "file", "src": [] }] }
+          }
+        },
+        {
+          "name": "Delete Property",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/properties/:id", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        }
+      ]
+    },
+    {
+      "name": "Reservations",
+      "item": [
+        {
+          "name": "Create Reservation",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/reservations",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerId\": \"CUSTOMER_UUID_HERE\",\n  \"propertyId\": \"PROPERTY_UUID_HERE\",\n  \"reservationDate\": \"2025-08-01\",\n  \"expiryDate\": \"2025-08-15\",\n  \"depositAmount\": 50000,\n  \"notes\": \"Client confirmed deposit payment\"\n}" }
+          }
+        },
+        {
+          "name": "List Reservations",
+          "request": { "method": "GET", "url": "{{baseUrl}}/reservations?page=1&limit=10", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Get Reservation",
+          "request": { "method": "GET", "url": "{{baseUrl}}/reservations/:id", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Confirm Reservation",
+          "request": {
+            "method": "PATCH", "url": "{{baseUrl}}/reservations/:id",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"CONFIRMED\"\n}" }
+          }
+        },
+        {
+          "name": "Cancel Reservation",
+          "request": {
+            "method": "PATCH", "url": "{{baseUrl}}/reservations/:id",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"CANCELLED\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Reservation",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/reservations/:id", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Record Sale",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/transactions",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerId\": \"CUSTOMER_UUID_HERE\",\n  \"propertyId\": \"PROPERTY_UUID_HERE\",\n  \"amount\": 6500000,\n  \"transactionType\": \"SALE\",\n  \"transactionDate\": \"2025-08-01\",\n  \"notes\": \"Full payment via bank transfer\"\n}" }
+          }
+        },
+        {
+          "name": "Record Rental",
+          "request": {
+            "method": "POST", "url": "{{baseUrl}}/transactions",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customerId\": \"CUSTOMER_UUID_HERE\",\n  \"propertyId\": \"PROPERTY_UUID_HERE\",\n  \"amount\": 25000,\n  \"transactionType\": \"RENT\",\n  \"transactionDate\": \"2025-08-01\",\n  \"contractEndDate\": \"2026-08-01\"\n}" }
+          }
+        },
+        {
+          "name": "List Transactions",
+          "request": { "method": "GET", "url": "{{baseUrl}}/transactions?page=1&limit=10", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Get Transaction",
+          "request": { "method": "GET", "url": "{{baseUrl}}/transactions/:id", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Update Payment Status",
+          "request": {
+            "method": "PATCH", "url": "{{baseUrl}}/transactions/:id",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"paymentStatus\": \"PAID\",\n  \"paidAmount\": 6500000\n}" }
+          }
+        },
+        {
+          "name": "Revenue Report",
+          "request": { "method": "GET", "url": "{{baseUrl}}/transactions/revenue-report?year=2025", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Overall Stats",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/stats", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Customer Stats",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/customer-stats", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Revenue Analytics",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/revenue?year=2025", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Occupancy Rates",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/occupancy", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        },
+        {
+          "name": "Recent Activity",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/recent-activity", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        }
+      ]
+    },
+    {
+      "name": "Activity Logs",
+      "item": [
+        {
+          "name": "Get Logs",
+          "request": { "method": "GET", "url": "{{baseUrl}}/activity-logs?page=1&limit=20", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }] }
+        }
+      ]
+    }
+  ]
+}
